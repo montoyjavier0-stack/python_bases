@@ -31,6 +31,8 @@ def agregar_libros(almacen):
 def buscar_libros(almacen):  
     palabra = input("Buscador de libros: ").lower()
     resultados = []
+    if not resultados:
+        print("No hay registro de libros en el almacen con esas caracteriticas")
     for libro in almacen:
         if palabra in libro[0].lower() or palabra in libro[1].lower() or palabra in libro[2].lower() or palabra in libro[3].lower():
             resultados.append(libro)
