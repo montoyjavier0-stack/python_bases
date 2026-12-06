@@ -29,21 +29,21 @@ def agregar_libros(almacen):
     libro_nuevo = [titulo,editorial,autor,categoria,año]
     almacen.append(libro_nuevo)
 def buscar_libros(almacen):  
-    palabra = input("Buscador de libros: ").lower()
+    palabra = input("Buscador de libros: ").strip().lower()
     resultados = []
-    if not resultados:
-        print("No hay registro de libros en el almacen con esas caracteriticas")
     for libro in almacen:
         if palabra in libro[0].lower() or palabra in libro[1].lower() or palabra in libro[2].lower() or palabra in libro[3].lower():
             resultados.append(libro)
     mostrar_biblioteca(resultados)
+    if not resultados:
+            print("No hay registro de libros en el almacen con esas caracteriticas")
 def actualizar_libros(almacen):
-    titulo = input("Actualizar libro: ").lower()
+    titulo = input("Actualizar libro: ").strip().lower()
     for libro in almacen:
         if titulo == libro[0].lower():
             libro[4] = int(input("Escribe el año nuevo: "))
 def eliminar_libro(almacen):
-    titulo = input("Libro a eliminar: ").lower()
+    titulo = input("Libro a eliminar: ").strip().lower()
     for libro in almacen:
         if titulo == libro[0].lower():
             almacen.remove(libro)
@@ -55,7 +55,7 @@ def eliminar_libro(almacen):
 
 while True:
     print("1 Almacen de libros / 2 Guardar libro nuevo / 3 Filtro de busqueda / 4 Actualizar libros / 5 Eliminar libros / 6 Salir")
-    opcion =  input("Opcion: ")
+    opcion =  input("Opcion: ").strip().lower()
     if opcion == "1":
         mostrar_biblioteca(biblioteca) 
     elif opcion == "2":
