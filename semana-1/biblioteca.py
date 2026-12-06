@@ -14,11 +14,11 @@ biblioteca = [
     ["One Piece", "Panini", "Eiichiro Oda", "Manga", 1997],
     ["Sangre de elfos", "Alamut", "Andrzej Sapkowski", "Fantasia", 1994],
 ]
-mostrar_biblioteca(biblioteca)         
+#mostrar_biblioteca(biblioteca)         
 
-libros_clasicos = [biblioteca[0], biblioteca[2]]
-print("Se mostraran 2 libros:") 
-mostrar_biblioteca(libros_clasicos)
+#libros_clasicos = [biblioteca[0], biblioteca[2]]
+#print("Se mostraran 2 libros:") 
+#mostrar_biblioteca(libros_clasicos)
 
 def agregar_libros(almacen):
     titulo = input("Titulo: ")
@@ -28,5 +28,46 @@ def agregar_libros(almacen):
     año = int(input("Fecha de lanzamiento: "))
     libro_nuevo = [titulo,editorial,autor,categoria,año]
     almacen.append(libro_nuevo)
-agregar_libros(biblioteca)
-mostrar_biblioteca(biblioteca)
+def buscar_libros(almacen):  
+    palabra = input("Buscador de libros: ").lower()
+    resultados = []
+    for libro in almacen:
+        if palabra in libro[0].lower() or palabra in libro[1].lower() or palabra in libro[2].lower() or palabra in libro[3].lower():
+            resultados.append(libro)
+    mostrar_biblioteca(resultados)
+def actualizar_libros(almacen):
+    titulo = input("Actualizar libro: ").lower()
+    for libro in almacen:
+        if titulo == libro[0].lower():
+            libro[4] = int(input("Escribe el año nuevo: "))
+def eliminar_libro(almacen):
+    titulo = input("Libro a eliminar: ").lower()
+    for libro in almacen:
+        if titulo == libro[0].lower():
+            almacen.remove(libro)
+            break         
+
+
+#agregar_libros(biblioteca)
+#mostrar_biblioteca(biblioteca)
+
+while True:
+    print("1 Almacen de libros / 2 Guardar libro nuevo / 3 Filtro de busqueda / 4 Actualizar libros / 5 Eliminar libros / 6 Salir")
+    opcion =  input("Opcion: ")
+    if opcion == "1":
+        mostrar_biblioteca(biblioteca) 
+    elif opcion == "2":
+        agregar_libros(biblioteca)
+    elif opcion== "3":
+        buscar_libros(biblioteca)  
+    elif opcion == "4":
+        actualizar_libros(biblioteca)
+    elif opcion == "5":
+        eliminar_libro(biblioteca)  
+    elif opcion == "6":
+        print("Sesion cerrada")
+        break
+    else:
+        print("Seleccione el apartado correspondiente")
+
+
