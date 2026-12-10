@@ -3,15 +3,15 @@ def pedir_numero(mensaje):
         try:
             texto = input(mensaje).strip().lower()
             if texto in ["inf", "nan", "+inf", "infinity", "+infinity", "+nan", "-nan"]:
-                print("Proporcione una cantidad adecuada")
+                print("Ese valor no es un monto válido")
                 continue
             numero = float(texto)
             if numero <= 0:
-                print("No se puede llevar a cabo este procedimiento, ponga uno correcto")
-                continue     
+                print("El monto debe ser mayor que 0")
+                continue      
             return numero                    
         except ValueError:
-            print("Eso no es una cantidad")
+            print("Eso no es una cantidad, ingrese un valor")
 
 def confirmar(mensaje):
     while True:
@@ -59,15 +59,27 @@ def menor_gastos(registros):
         if registro[1] < record:
             record = registro[1]
     return record
+def calculadora_ahorro(registros):
+    ingreso = pedir_numero("Ingrese el dinero recibido semanalmente: ")
+    meta = pedir_numero("Ingrese la meta a alcanzar: ")
+    semanas = pedir_numero("Ingrese las semanas para alcanzar la meta de ahorro: ")
+    gastado = total_gastos(registros)
+    ahorras =  ingreso - gastado
+    necesitas = meta / semanas
+    if ahorras >= necesitas:
+        print("Vas bien, te sobran", ahorras - necesitas, "por semana")
+    else:
+        print("Te falta", necesitas - ahorras, "por semana")    
+
 if avisos_privacidad():
     registros = []
     while True:
-        print("1 Agregar gasto / 2 Total / 3 Promedio / 4 Mayor / 5 Menor / 6 Borrar todo / 7 Salir /")        
+        print("1 Agregar gasto / 2 Total / 3 Promedio / 4 Mayor / 5 Menor / 6 Borrar todo / 7 Calculadora de ahorro / 8 Salir /")        
         opcion = input("Opción. ").strip().lower()
-        if opcion not in ["1", "2", "3", "4", "5", "6", "7"]:
+        if opcion not in ["1", "2", "3", "4", "5", "6", "7", "8"]:
             print("Opción invalida, ingrese una opcion mostrada")
             continue
-        if opcion == "7":
+        if opcion == "8":
             print("Sesión Cerrada")
             break
         
@@ -91,5 +103,9 @@ if avisos_privacidad():
                 print("Datos borrados con exito")           
             else:
                 print("Los datos no se borraron")
+        elif opcion == "7":
+            print("--- Calculadora de ahorro ---")
+            print("Comparo lo que ahorras por semana con lo que necesitas para llegar a tu meta.")
+            calculadora_ahorro(registros)
 else:
     print("Acepte los terminos para ejecutar el programa")                
