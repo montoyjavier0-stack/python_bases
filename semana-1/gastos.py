@@ -28,8 +28,8 @@ def avisos_privacidad():
     print("Tus datos no se envían a ningún lado.")
     return confirmar("¿Aceptas? (Si/NO): ")
 
-def agregar(registros, folio, monto):
-    registro_nuevo = [folio, monto]
+def agregar(registros, folio, monto, categoria):
+    registro_nuevo = [folio, monto, categoria]
     registros.append(registro_nuevo)
 
 def total_gastos(registros):
@@ -69,24 +69,47 @@ def calculadora_ahorro(registros):
     if ahorras >= necesitas:
         print("Vas bien, te sobran", ahorras - necesitas, "por semana")
     else:
-        print("Te falta", necesitas - ahorras, "por semana")    
+        print("Te falta", necesitas - ahorras, "por semana")
+
+categorias = ["comida", "transporte", "escuela", "entretenimiento", "otro"]
+def pedir_categoria():
+    while True:
+        print("1 Comida / 2 Transporte / 3 Escuela / 4 Entretenimiento / 5 Otro /")
+        opcion = input("Categoria: ").strip().lower()
+        if opcion not in ["1", "2", "3", "4", "5"]:
+            print("Seleccione una opción que se muestre")
+            continue
+        return categorias[int(opcion) - 1]
+def total_categoria(registros, categoria):
+    total = 0
+    for registro in registros:
+        if registro[2] == categoria:
+            total = total + registro[1]
+    return total
+def porcentaje_categoria(registros):
+    total = total_gastos(registros)
+    for categoria in categorias:
+        gastado = total_categoria(registros, categoria)
+        porcentaje = round(gastado / total * 100, 2)
+        print(categoria, ":", porcentaje, "%")
 
 if avisos_privacidad():
     registros = []
     while True:
-        print("1 Agregar gasto / 2 Total / 3 Promedio / 4 Mayor / 5 Menor / 6 Borrar todo / 7 Calculadora de ahorro / 8 Salir /")        
+        print("1 Agregar gasto / 2 Total / 3 Promedio / 4 Mayor / 5 Menor / 6 Borrar todo / 7 Calculadora de ahorro / 8 Porcentaje de categoria / 9 Salir /")        
         opcion = input("Opción. ").strip().lower()
-        if opcion not in ["1", "2", "3", "4", "5", "6", "7", "8"]:
+        if opcion not in ["1", "2", "3", "4", "5", "6", "7", "8", "9"]:
             print("Opción invalida, ingrese una opcion mostrada")
             continue
-        if opcion == "8":
+        if opcion == "9":
             print("Sesión Cerrada")
             break
         
         if opcion == "1":
             folio = input("Folio: ").strip()
             monto = pedir_numero("Monto del gasto: ")
-            agregar(registros, folio, monto)
+            categoria = pedir_categoria()
+            agregar(registros, folio, monto, categoria)
             print("Gasto guardado")
 
         elif opcion == "2":
@@ -107,5 +130,10 @@ if avisos_privacidad():
             print("--- Calculadora de ahorro ---")
             print("Comparo lo que ahorras por semana con lo que necesitas para llegar a tu meta.")
             calculadora_ahorro(registros)
-else:
-    print("Acepte los terminos para ejecutar el programa")                
+        elif opcion == "8":
+            if not registros:
+                print("Todavia no tiene gastos registrados, ingrese un monto para que salga")
+            else:
+                porcentaje_categoria(registros)    
+        else:
+            print("Acepte los terminos para ejecutar el programa")                
